@@ -1,12 +1,16 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  if (!process.env.RESEND_API_KEY) {
+    console.error('Missing RESEND_API_KEY environment variable');
+    return res.status(500).json({ error: 'Server missing RESEND_API_KEY' });
+  }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
   const { name, phone, email, borough, service, details } = req.body || {};
 
   if (!name || !phone || !details) {
@@ -16,9 +20,9 @@ export default async function handler(req, res) {
   try {
     const { data, error } = await resend.emails.send({
       from: 'Batco Website Leads <notifications@batcoconstruction.com>',
-      to: ['batcoconstruction@yahoo.com'], // <-- Replace with the owner's email
+      to: ['owner-email@gmail.com'], // <-- Make sure this is the owner's actual email
       reply_to: email || undefined,
-      subject: `[!!!ATTN: NEW QUOTE REQUEST!!!] ${service || 'Welding Inquiry'} — ${borough || 'NYC'}`,
+      subject: `[NEW QUOTE LEAD] ${service || 'Welding Inquiry'} — ${borough || 'NYC'}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
           <div style="background-color: #f59e0b; color: #0f172a; padding: 14px 20px; font-weight: bold; font-size: 15px;">
@@ -41,11 +45,13 @@ export default async function handler(req, res) {
     });
 
     if (error) {
+      console.error('Resend API error:', error);
       return res.status(400).json({ error });
     }
 
     return res.status(200).json({ success: true, id: data.id });
   } catch (err) {
-    return res.status(500).json({ error: 'Failed to send email' });
+    console.error('Quote handler crash:', err);
+    return res.status(500).json({ error: err.message || 'Failed to send email' });
   }
 }
