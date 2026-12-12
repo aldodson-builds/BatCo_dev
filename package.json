@@ -1,0 +1,8 @@
+{
+  "name": "batco-construction",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "resend": "^6.0.0"
+  }
+}
