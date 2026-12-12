@@ -23,7 +23,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         from: 'Batco Website Leads <notifications@batcoconstruction.com>',
-        to: ['owner-email@gmail.com'], // <-- Replace with the owner's actual email
+        to:['batcoconstruction@yahoo.com'], // <-- Replace with the owner's actual email
         reply_to: email || undefined,
         subject: `[NEW QUOTE LEAD] ${service || 'Welding Inquiry'} — ${borough || 'NYC'}`,
         html: `
