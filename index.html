@@ -119,7 +119,7 @@
                     NYS Active Corp • DOS ID #4847462
                 </span>
                 <span class="hidden sm:inline text-steel-700">|</span>
-                <span class="hidden sm:inline"><i class="fa-solid fa-location-dot text-spark-500 mr-1"></i> 116-01 Merrick Blvd, Jamaica, NY 11434</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=116-01+Merrick+Blvd,+Jamaica,+NY+11434" target="_blank" rel="noopener noreferrer" class="hidden sm:inline hover:text-spark-400 transition"><i class="fa-solid fa-location-dot text-spark-500 mr-1"></i> 116-01 Merrick Blvd, Jamaica, NY 11434</a>
             </div>
             <div class="flex items-center space-x-4">
                 <a href="tel:9293920338" class="text-slate-200 hover:text-spark-400 font-semibold transition flex items-center gap-1.5">
@@ -457,7 +457,18 @@
                 </p>
             </div>
 
-            <!-- Gallery Grid -->
+             <!-- Gallery Grid -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Load More Controls -->
+            <div id="loadMoreWrap" class="hidden mt-10 text-center">
+                <button id="loadMoreBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-steel-900 hover:bg-steel-800 border border-spark-500/40 text-spark-400 font-bold text-sm transition">
+                    <span id="loadMoreText">Load More Projects</span>
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </button>
+            </div>
             <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
                 <!-- Populated dynamically via JS -->
             </div>
@@ -706,33 +717,33 @@
                             </div>
                         </a>
 
-                        <!-- Email Card -->
-                        <a id="companyEmailLink" href="mailto:info@batcoconstruction.com" class="p-4 rounded-2xl bg-steel-900 border border-steel-800 hover:border-spark-500/50 transition flex items-start gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-spark-500/15 text-spark-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-spark-500 group-hover:text-steel-950 transition">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-white text-sm flex items-center gap-2">
-                                    <span>Email & Blueprints</span>
-                                    
-                                </h4>
-                                <p id="companyEmailText" class="text-slate-300 text-sm mt-0.5">info@batcoconstruction.com</p>
-                                
-                            </div>
-                        </a>
-
+                        <!-- Email Card (Opens Email App + Copy Button) -->
+<div class="p-4 rounded-2xl bg-steel-900 border border-steel-800 hover:border-spark-500/50 transition flex items-start justify-between gap-3 group">
+    <a id="companyEmailLink" href="mailto:info@batcoconstruction.com" class="flex items-start gap-4 flex-1 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-spark-500/15 text-spark-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-spark-500 group-hover:text-steel-950 transition">
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="min-w-0">
+            <h4 class="font-semibold text-white text-sm">Business Email</h4>
+            <p id="companyEmailText" class="text-slate-300 group-hover:text-spark-400 text-sm mt-0.5 truncate transition">info@batcoconstruction.com</p>
+            <p class="text-slate-400 text-xs mt-1">Tap to open email app or copy address</p>
+        </div>
+    </a>
+    <button type="button" onclick="copyCompanyEmail(this)" class="shrink-0 px-3 py-1.5 rounded-lg bg-steel-950 border border-steel-700 hover:border-spark-500 text-xs font-semibold text-slate-300 hover:text-spark-400 transition">
+        <i class="fa-regular fa-copy mr-1"></i>Copy
+    </button>
+</div>
                         <!-- Address Card -->
-                        <div class="p-4 rounded-2xl bg-steel-900 border border-steel-800 flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-spark-500/15 text-spark-400 flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-white text-sm">Primary Business Address</h4>
-                                <p class="text-slate-300 text-sm mt-0.5">116-01 Merrick Blvd, Jamaica, NY 11434</p>
-                                <p class="text-slate-400 text-xs mt-1">Queens Village / Jamaica Operations Hub</p>
-                            </div>
-                        </div>
-
+<a href="https://www.google.com/maps/search/?api=1&query=116-01+Merrick+Blvd,+Jamaica,+NY+11434" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-steel-900 border border-steel-800 hover:border-spark-500/50 transition flex items-start gap-4 group">
+    <div class="w-10 h-10 rounded-xl bg-spark-500/15 text-spark-400 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-spark-500 group-hover:text-steel-950 transition">
+        <i class="fa-solid fa-location-dot"></i>
+    </div>
+    <div>
+        <h4 class="font-semibold text-white text-sm">Primary Business Address</h4>
+        <p class="text-slate-300 group-hover:text-spark-400 text-sm mt-0.5 transition">116-01 Merrick Blvd, Jamaica, NY 11434</p>
+        <p class="text-slate-400 text-xs mt-1">Tap to open in Google Maps • Queens Village / Jamaica Hub</p>
+    </div>
+</a>
                         <!-- Hours Card -->
                         <div class="p-4 rounded-2xl bg-steel-900 border border-steel-800 flex items-start gap-4">
                             <div class="w-10 h-10 rounded-xl bg-spark-500/15 text-spark-400 flex items-center justify-center shrink-0 mt-0.5">
@@ -749,7 +760,6 @@
                         <div class="p-4 rounded-2xl bg-steel-900 border border-steel-800">
                             <div class="flex items-center justify-between mb-3">
                                 <h4 class="font-semibold text-white text-sm">Social Media & Project Reels</h4>
-                                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-steel-800 text-slate-400">Links Ready</span>
                             </div>
                             <div class="flex flex-wrap gap-2.5" id="socialLinksContainer">
                                 <a href="#contact" data-social="instagram" aria-label="Instagram Placeholder" class="w-10 h-10 rounded-xl bg-steel-950 border border-steel-800 hover:border-spark-500 text-slate-400 hover:text-spark-400 flex items-center justify-center transition" title="Add Instagram URL later">
@@ -855,7 +865,7 @@
                     </div>
                     <div>
                         <span class="font-display font-bold text-lg text-white block leading-none">BATCO CONSTRUCTION INC.</span>
-                        <span class="text-xs text-slate-400 block mt-1">116-01 Merrick Blvd, Jamaica, NY 11434 • <a href="tel:9293920338" class="text-spark-400 hover:underline">(929) 392-0338</a> • DOS ID #4847462</span>
+                        <span class="text-xs text-slate-400 block mt-1"><a href="https://www.google.com/maps/search/?api=1&query=116-01+Merrick+Blvd,+Jamaica,+NY+11434" target="_blank" rel="noopener noreferrer" class="hover:text-spark-400 hover:underline transition">116-01 Merrick Blvd, Jamaica, NY 11434</a> • <a href="tel:9293920338" class="text-spark-400 hover:underline">(929) 392-0338</a> • DOS ID #4847462</span>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-6 text-sm text-slate-400">
@@ -938,7 +948,7 @@
                     categorySlug: 'structural', // 'structural', 'gates', or 'commercial'
                     category: 'Structural Steel',
                     // PASTE SHARE LINK HERE:
-                    mediaUrl: 'https://drive.google.com/file/d/1wYAw_K2HR1dex6ZAuJG12s3ByuQMn73q/view?usp=drive_link',
+                    mediaUrl: '',
                     description: 'On-site structural steel beam installation and framing.'
                 },
                 {
@@ -948,7 +958,7 @@
                     categorySlug: 'commercial',
                     category: 'Field Welding & Repairs',
                     // PASTE SHARE LINK HERE:
-                    mediaUrl: 'https://drive.google.com/file/d/1RMnB7TpwFAIoX_dPNWocwhvEzzPE1hGK/view?usp=drive_link',
+                    mediaUrl: '',
                     description: 'Custom fabricated steel gate and window guards ready for installation.'
                 },
                 {
@@ -958,7 +968,7 @@
                     categorySlug: 'gates',
                     category: 'Gates & Railings',
                     // PASTE SHARE LINK HERE:
-                    mediaUrl: 'https://drive.google.com/file/d/1QoQgF6xCmWxvjeMGWknecKn7Sa1i2wi1/view?usp=drive_link',
+                    mediaUrl: '',
                     description: 'Custom fabricated  and installed steel gate and window guards.'
                 },
                 {
@@ -968,7 +978,7 @@
                     categorySlug: 'commercial',
                     category: 'Commercial Installations & Repairs',
                     // PASTE SHARE LINK HERE:
-                    mediaUrl: 'https://drive.google.com/file/d/1WHLdBjzbcnCTeWkAm7Sm_QakbNobXE95/view?usp=drive_link',
+                    mediaUrl: '',
                     description: 'Completed commercial installation and repair work.'
                 }
                 
@@ -981,7 +991,7 @@
             // paste your Google Apps Script Web App '/exec' URL below to auto-load
             // every subfolder into the category tabs automatically!
             // =====================================================================
-            DRIVE_FEED_URL: '', // e.g., 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec'
+            DRIVE_FEED_URL: 'https://script.google.com/macros/s/AKfycbz6jAGxUuwNSUol1b5ofIYPmJLU-wXCDwdIGZb-shZ0dbnsUOLFs1YlgWjJc2C85pjuMQ/exec', // e.g., 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec'
 
             cloudStorageEnabled: false
         };
@@ -1178,28 +1188,71 @@
             ? [...manualDriveItems]
             : [...defaultProjectMedia];
 
+        const ITEMS_PER_PAGE = 6; // Change to 3, 6, or 9
+        let visibleCount = ITEMS_PER_PAGE;
         let currentFilter = 'all';
         let uploadSourceMode = 'drive';
 
-        // Render Gallery Cards (Supports filtering by Category OR Video/Photo)
+        // Mix by category filter buttons
+        function mixByCategory(items) {
+            const categoryOrder = ['structural', 'gates', 'commercial', 'stairs'];
+            const buckets = {};
+
+            items.forEach(item => {
+                const key = item.categorySlug || 'other';
+                if (!buckets[key]) buckets[key] = [];
+                buckets[key].push(item);
+            });
+
+            const keys = [
+                ...categoryOrder.filter(k => buckets[k] && buckets[k].length > 0),
+                ...Object.keys(buckets).filter(k => !categoryOrder.includes(k))
+            ];
+
+            const mixed = [];
+            let added = true;
+            while (added) {
+                added = false;
+                for (const key of keys) {
+                    if (buckets[key].length > 0) {
+                        mixed.push(buckets[key].shift());
+                        added = true;
+                    }
+                }
+            }
+            return mixed;
+        }
+
+        // Render Gallery Cards (Paginated + Filterable)
         function renderGallery() {
             const grid = document.getElementById('galleryGrid');
+            const loadMoreWrap = document.getElementById('loadMoreWrap');
+            const loadMoreText = document.getElementById('loadMoreText');
+
             const filtered = projectMedia.filter(item => {
                 if (currentFilter === 'all') return true;
                 if (currentFilter === 'video' || currentFilter === 'photo') return item.type === currentFilter;
                 return item.categorySlug === currentFilter;
             });
 
-            if (filtered.length === 0) {
+            const ordered = (currentFilter === 'all' || currentFilter === 'video' || currentFilter === 'photo')
+                ? mixByCategory(filtered)
+                : filtered;
+
+            if (ordered.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full text-center py-12 rounded-2xl bg-steel-900/60 border border-steel-800 text-sm text-slate-400">
                         No media items in this category yet. Select <strong class="text-white">All Media</strong> or add new project links.
                     </div>
                 `;
+                if (loadMoreWrap) loadMoreWrap.classList.add('hidden');
                 return;
             }
 
-            grid.innerHTML = filtered.map(item => {
+            const visibleItems = ordered.slice(0, visibleCount);
+            const remaining = ordered.length - visibleItems.length;
+
+            grid.innerHTML = visibleItems.map(item => {
                 const resolved = resolveMediaSources(item);
                 const safeUrl = resolved.embedUrl.replace(/'/g, "\\'");
                 const safeTitle = item.title.replace(/'/g, "\\'");
@@ -1211,11 +1264,10 @@
                     <div class="relative aspect-[16/10] bg-steel-800 overflow-hidden">
                         ${item.isLocalVideo 
                             ? `<video src="${resolved.embedUrl}" class="w-full h-full object-cover" muted></video>`
-                            : `<img src="${resolved.thumbnail}" alt="${item.title}" onerror="this.src='https://placehold.co/800x500/1c222d/f59e0b?text=Batco+Project'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                            : `<img src="${resolved.thumbnail}" alt="${item.title}" loading="lazy" onerror="this.src='https://placehold.co/800x500/1c222d/f59e0b?text=Batco+Project'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
                         }
                         <div class="absolute inset-0 bg-gradient-to-t from-steel-950/90 via-transparent to-transparent"></div>
                         
-                        <!-- Media Type Badge -->
                         <div class="absolute top-3 left-3 flex items-center gap-1.5">
                             <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${item.type === 'video' ? 'bg-spark-500 text-steel-950' : 'bg-steel-950/80 text-white border border-steel-700'}">
                                 <i class="fa-solid ${item.type === 'video' ? 'fa-video' : 'fa-image'}"></i>
@@ -1247,7 +1299,22 @@
                 </div>
             `;
             }).join('');
+
+            if (loadMoreWrap && loadMoreText) {
+                if (remaining > 0) {
+                    loadMoreText.textContent = `Load More Projects (${remaining} more)`;
+                    loadMoreWrap.classList.remove('hidden');
+                } else {
+                    loadMoreWrap.classList.add('hidden');
+                }
+            }
         }
+
+        // Load More Button Click
+        document.getElementById('loadMoreBtn').addEventListener('click', () => {
+            visibleCount += ITEMS_PER_PAGE;
+            renderGallery();
+        });
 
         // Auto-Sync Entire Categorized Google Drive Subfolders (Phase 2)
         async function syncGoogleDriveFolder() {
@@ -1276,7 +1343,8 @@
                 btn.classList.remove('bg-steel-900', 'text-slate-300', 'font-semibold', 'border', 'border-steel-800');
                 
                 currentFilter = btn.getAttribute('data-filter');
-                renderGallery();
+        visibleCount = ITEMS_PER_PAGE;
+        renderGallery();
             });
         });
 
